@@ -55,7 +55,7 @@ export default function Hero() {
       </div>
 
       {/* CONTENT */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:pl-[50%]">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:pl-[50%] mt-6 md:mt-0">
         <div className="max-w-2xl">
           <p className="text-gray-400 mb-6 text-lg">Hello, I&apos;m</p>
 
@@ -89,7 +89,7 @@ export default function Hero() {
                   .getElementById("contact")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
-              className="px-8 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 transition font-medium shadow-lg shadow-emerald-500/30"
+              className="px-5 py-2 md:px-8 md:py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 transition font-medium shadow-lg shadow-emerald-500/30"
             >
               Get In Touch
             </button>
@@ -100,7 +100,7 @@ export default function Hero() {
                   .getElementById("projects")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
-              className="px-8 py-3 rounded-md border border-emerald-500 text-emerald-400 hover:bg-emerald-500/10 transition"
+              className="px-5 py-2 md:px-8 md:py-3 rounded-md border border-emerald-500 text-emerald-400 hover:bg-emerald-500/10 transition"
             >
               View Projects
             </button>

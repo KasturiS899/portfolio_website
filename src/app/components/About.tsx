@@ -56,7 +56,6 @@ export default function About() {
               className="absolute inset-0 rounded-full 
                             bg-teal-400/40 blur-xl"
             />
-           
           </div>
         </div>
 
@@ -74,9 +73,9 @@ export default function About() {
           className="text-gray-300 text-base sm:text-lg leading-relaxed 
                       max-w-2xl mx-auto mb-6"
         >
-          I&apos;m a full-stack developer driven by clean code, intuitive design, and
-          real-world results. I build web applications that are fast, scalable,
-          and user-focused.
+          I&apos;m a full-stack developer driven by clean code, intuitive
+          design, and real-world results. I build web applications that are
+          fast, scalable, and user-focused.
         </p>
 
         <p
@@ -89,17 +88,19 @@ export default function About() {
         </p>
 
         {/* BUTTON */}
-        <button
-          className="px-8 py-3 rounded-full 
-                     border border-teal-400 
-                     text-teal-400 
-                     hover:bg-teal-400 
-                     hover:text-black 
-                     transition-all duration-300
-                     shadow-[0_0_25px_rgba(45,212,191,0.35)]"
+        <a
+          href="/kasturi_shahapurkar_fullstack_resume.pdf"
+          download
+          className="inline-block px-8 py-3 rounded-full 
+             border border-teal-400 
+             text-teal-400 
+             hover:bg-teal-400 
+             hover:text-black 
+             transition-all duration-300
+             shadow-[0_0_25px_rgba(45,212,191,0.35)]"
         >
           Download Resume
-        </button>
+        </a>
       </motion.div>
     </section>
   );

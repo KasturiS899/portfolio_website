@@ -12,25 +12,28 @@ import "swiper/css/pagination";
 
 const projects = [
   {
-    title: "Portfolio Website",
-    description: "A sleek personal portfolio built using React and TailwindCSS.",
-    gradient: "linear-gradient(135deg, #34d399, #22d3ee)",
-    link: "#",
-    github: "#",
-  },
-  {
     title: "E-Commerce App",
     description: "Full-stack shopping app with admin dashboard & payments.",
     gradient: "linear-gradient(135deg, #60a5fa, #a78bfa)",
     link: "#",
     github: "#",
   },
+
+  {
+    title: "Portfolio Website",
+    description:
+      "A sleek personal portfolio built using Next.js and TailwindCSS.",
+    gradient: "linear-gradient(135deg, #34d399, #22d3ee)",
+    link: "https://portfolio-website-red-omega-49.vercel.app/",
+    github: "https://github.com/KasturiS899/portfolio_website",
+  },
   {
     title: "Blog Platform",
-    description: "CMS-style blog with rich editor & comments.",
+    description:
+      "CMS-style blog with rich editor, authentication and comments.",
     gradient: "linear-gradient(135deg, #f472b6, #fb7185)",
-    link: "#",
-    github: "#",
+    link: "https://blog-app-lqrl.vercel.app/",
+    github: "https://github.com/KasturiS899/blog-app",
   },
 ];
 
@@ -45,8 +48,16 @@ export default function Projects() {
   });
 
   const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-  const titleY = useTransform(scrollYProgress, [0, 0.5, 1], ["40px", "0px", "-40px"]);
-  const sliderY = useTransform(scrollYProgress, [0, 0.5, 1], ["60px", "0px", "-60px"]);
+  const titleY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    ["40px", "0px", "-40px"],
+  );
+  const sliderY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    ["60px", "0px", "-60px"],
+  );
 
   return (
     <section
@@ -132,10 +143,21 @@ export default function Projects() {
                     </p>
 
                     <div className="flex gap-3 mt-4">
-                      <a className="px-4 py-2 text-xs rounded-full border border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-black transition flex items-center gap-1">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 text-xs rounded-full border border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-black transition flex items-center gap-1"
+                      >
                         <FiExternalLink /> Live
                       </a>
-                      <a className="px-4 py-2 text-xs rounded-full border border-white/30 text-white hover:border-white transition flex items-center gap-1">
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 text-xs rounded-full border border-white/30 text-white hover:border-white transition flex items-center gap-1"
+                      >
                         <FiGithub /> GitHub
                       </a>
                     </div>
