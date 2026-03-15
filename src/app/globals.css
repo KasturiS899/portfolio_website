@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= GLOBAL SETTINGS ================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===================================================== */
+/* ================= HERO SECTION ====================== */
+/* ===================================================== */
+
+.hero-glow {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 20% 40%,
+      rgba(20, 184, 166, 0.25),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #071026 0%, #0b1f3a 40%, #081629 100%);
+}
+
+/* Subtle dot texture overlay */
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.15) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+  opacity: 0.04;
+  z-index: 0;
+}
+
+/* ================= HERO TITLE ================= */
+
+.hero-title {
+  font-family: Georgia, serif;
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: #f1f5f9;
+}
+
+/* ================= HERO BUTTONS ================= */
+
+.hero-btn-primary {
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #14b8a6);
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-3px);
+}
+
+.hero-btn-outline {
+  padding: 12px 32px;
+  border-radius: 999px;
+  border: 1px solid #14b8a6;
+  color: #14b8a6;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.hero-btn-outline:hover {
+  background: #14b8a6;
+  color: black;
+}
+
+.logo-img {
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+  font-size: 30px;
+}
+
+.customefont{
+font-family: Georgia, serif;
+}
+
+/* ================= GLOW RINGS ================= */
+
+.glow-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 184, 166, 0.4);
+
+  /* box-shadow:
+    0 0 20px rgba(20, 184, 166, 0.3),
+    0 0 60px rgba(20, 184, 166, 0.15); */
+
+  pointer-events: none;
+  opacity: 0.85;
+}
+.borderop3 {
+  border: 1px solid rgba(20, 184, 165, 0.082);
+}
+.borderop2 {
+  border: 1px solid rgba(20, 184, 165, 0.082);
+}
+
+.borderop1 {
+  border: 1px solid rgba(20, 184, 165, 0.178);
+}
+
+/* Breathing animation */
+@keyframes glowBreath {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+
+.glow-breath {
+  animation: glowBreath 6s ease-in-out infinite;
+}
+
+/* Slow rotation */
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate-slow {
+  animation: slowRotate 90s linear infinite;
+}
+
+.rotate-reverse {
+  animation: slowRotate 120s linear infinite reverse;
+}
+
+/* ================= HERO CENTER CIRCLE ================= */
+
+.hero-circle {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: #020617;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+
+  box-shadow: 0 0 40px rgba(20, 184, 166, 0.5);
+}
+
+/* ================= MOUSE LIGHT EFFECT ================= */
+
+.mouse-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--x) var(--y),
+    rgba(20, 184, 166, 0.08),
+    transparent 60%
+  );
+  z-index: 1;
+}
+
+/* ================= MOBILE ADJUSTMENTS ================= */
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .glow-ring {
+    filter: blur(8px);
+    opacity: 0.6;
+  }
+
+  .hero-circle {
+    width: 180px;
+    height: 180px;
+    font-size: 24px;
+  }
+}
